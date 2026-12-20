@@ -38,6 +38,15 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   List<String> _detectedIds = [];
   String? _error;
 
+  @override
+  void initState() {
+    super.initState();
+    if (const bool.fromEnvironment('SCREENSHOT_MODE')) {
+      _agreed = true;
+      _detectedIds = ['tomato', 'paprika', 'chicken'];
+    }
+  }
+
   Future<void> _scan() async {
     setState(() {
       _scanning = true;

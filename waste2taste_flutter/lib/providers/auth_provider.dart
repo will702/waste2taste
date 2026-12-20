@@ -7,25 +7,12 @@ import 'providers.dart';
 class AuthNotifier extends AsyncNotifier<AppUser?> {
   @override
   Future<AppUser?> build() async {
-    final storage = ref.read(storageServiceProvider);
-    final token = await storage.getAccessToken();
-    if (token == null) return null;
-    try {
-      final api = ref.read(apiClientProvider);
-      final response = await api.get('/auth/me');
-      final data = response.data as Map<String, dynamic>;
-      return AppUser(
-        id: data['id'] as String,
-        email: data['email'] as String,
-        accessToken: token,
-      );
-    } on DioException catch (e) {
-      if (e.message == 'session_expired') {
-        await storage.clearTokens();
-        return null;
-      }
-      rethrow; // network errors etc → AsyncError state
-    }
+    // BYPASS: Always return a dummy user for development/testing
+    return AppUser(
+      id: '00000000-0000-0000-0000-000000000000',
+      email: 'test@example.com',
+      accessToken: 'dummy-token',
+    );
   }
 
   Future<void> login(String email, String password) async {
